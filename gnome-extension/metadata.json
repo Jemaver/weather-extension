@@ -1,0 +1,12 @@
+{
+  "uuid": "weather-extension@weather-extension.github.io",
+  "name": "Weather Extension",
+  "description": "A beautiful weather indicator for the GNOME Shell status bar with multi-language support, automatic updates, and easy configuration.",
+  "version": 2,
+  "shell-version": ["3.36", "3.38", "40", "41", "42", "43", "44", "45"],
+  "url": "https://github.com/yourusername/weather-extension",
+  "settings-schema": "org.gnome.shell.extensions.weather-extension",
+  "gettext-domain": "weather-extension",
+  "original-author": "Your Name <your.email@example.com>",
+  "localedir": "/usr/share/locale"
+}

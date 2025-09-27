@@ -1,0 +1,17 @@
+[Unit]
+Description=Weather Extension - Показує погоду в статус-барі
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/%i
+ExecStart=/usr/bin/python3 /home/andrii/Documents/Projects/weather-extension/weather_app.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical-session.target

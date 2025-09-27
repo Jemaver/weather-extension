@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Weather Extension
+Comment=Показує погоду в статус-барі Ubuntu
+Exec=python3 /home/andrii/Documents/Projects/weather-extension/weather_app.py
+Icon=weather-clear
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
+Hidden=false
+X-GNOME-Autostart-Delay=10
