@@ -1,108 +1,108 @@
-# Нові можливості Weather Extension
+# New Features - Weather Extension
 
-## 🎯 Налаштування через статус-бар
+## 🎯 Configure from the status bar
 
-Тепер ви можете налаштувати API ключ та інші параметри безпосередньо через контекстне меню в статус-барі!
+You can now configure the API key and other settings directly from the status bar context menu.
 
-### 📋 Нове меню
+### 📋 New menu
 
-#### 🔄 Оновити
-- Ручне оновлення погоди
-- Оновлює дані миттєво
+#### 🔄 Refresh
+- Manually refresh the weather
+- Updates data instantly
 
-#### ⚙️ Налаштування
-- **🏙️ Змінити місто** - зміна міста для відображення погоди
-- **🔑 Налаштувати API ключ** - введення та тестування API ключа
-- **📋 Переглянути конфігурацію** - поточна конфігурація програми
+#### ⚙️ Settings
+- **🏙️ Change City** - change the city used for weather
+- **🔑 Configure API Key** - enter and test your API key
+- **📋 View Configuration** - view current app configuration
 
-#### ❌ Вийти
-- Завершення роботи програми
+#### ❌ Quit
+- Exit the application
 
-### 🔑 Налаштування API ключа
+### 🔑 API key setup
 
-#### Що нового:
-1. **Зручний діалог** - красивий інтерфейс для введення API ключа
-2. **Інструкції** - покрокові вказівки для отримання ключа
-3. **Тестування ключа** - кнопка "🧪 Тестувати ключ" для перевірки
-4. **Валідація** - перевірка правильності ключа перед збереженням
-5. **Безпека** - API ключ прихований в конфігурації
+#### What’s new
+1. **Convenient dialog** - polished interface for entering the API key
+2. **Instructions** - step-by-step guide to obtain a key
+3. **Key testing** - "🧪 Test Key" button to verify
+4. **Validation** - verify key before saving
+5. **Security** - API key is hidden in configuration
 
-#### Як використовувати:
-1. Клікніть на іконку погоди в статус-барі
-2. Виберіть "⚙️ Налаштування" → "🔑 Налаштувати API ключ"
-3. Перейдіть на [openweathermap.org/api](https://openweathermap.org/api)
-4. Зареєструйтеся та отримайте безкоштовний API ключ
-5. Вставте ключ в поле введення
-6. Натисніть "🧪 Тестувати ключ" для перевірки
-7. Натисніть "OK" для збереження
+#### How to use
+1. Click the weather icon in the status bar
+2. Choose "⚙️ Settings" → "🔑 Configure API Key"
+3. Go to [openweathermap.org/api](https://openweathermap.org/api)
+4. Sign up and get a free API key
+5. Paste the key into the input field
+6. Click "🧪 Test Key" to validate
+7. Click "OK" to save
 
-### 📊 Перегляд конфігурації
+### 📊 View configuration
 
-#### Що показує:
-- 🏙️ **Місто** - поточне місто
-- 🔑 **API ключ** - статус ключа (прихований)
-- 🌡️ **Одиниці вимірювання** - metric/imperial
-- ⏱️ **Інтервал оновлення** - частота оновлення
-- 📁 **Шлях до конфігурації** - розташування файлу
+#### What it shows
+- 🏙️ **City** - current city
+- 🔑 **API Key** - key status (hidden)
+- 🌡️ **Units** - metric/imperial
+- ⏱️ **Update Interval** - refresh frequency
+- 📁 **Config Path** - file location
 
-### 🚨 Покращена обробка помилок
+### 🚨 Improved error handling
 
-#### Типи помилок:
-- **401** - API ключ недійсний або неактивний
-- **404** - Місто не знайдено
-- **429** - Перевищено ліміт запитів
-- **Немає ключа** - API ключ не налаштовано
+#### Error types
+- **401** - API key invalid or inactive
+- **404** - City not found
+- **429** - Rate limit exceeded
+- **No key** - API key not configured
 
-#### Відображення в статус-барі:
-- **"API?"** - коли API ключ не налаштовано
-- **"N/A"** - коли немає з'єднання
-- **"Помилка"** - коли є помилка отримання даних
+#### Status bar indicators
+- **"API?"** - API key not configured
+- **"N/A"** - no connection
+- **"Error"** - error fetching data
 
-### 🎨 Покращений інтерфейс
+### 🎨 Improved interface
 
-#### Емодзі в меню:
-- 🔄 Оновити
-- ⚙️ Налаштування
-- 🏙️ Змінити місто
-- 🔑 Налаштувати API ключ
-- 📋 Переглянути конфігурацію
-- ❌ Вийти
+#### Menu emoji
+- 🔄 Refresh
+- ⚙️ Settings
+- 🏙️ Change City
+- 🔑 Configure API Key
+- 📋 View Configuration
+- ❌ Quit
 
-#### Інформативні повідомлення:
-- Детальні діалоги з інструкціями
-- Підтвердження успішних дій
-- Зрозумілі повідомлення про помилки
+#### Informative messages
+- Detailed dialogs with instructions
+- Success confirmations
+- Clear error messages
 
-### 🔧 Технічні покращення
+### 🔧 Technical improvements
 
-#### Логування:
-- Детальне логування всіх дій
-- Різні рівні логування (INFO, WARNING, ERROR)
-- Логи зберігаються в `~/.config/weather-extension/weather-extension.log`
+#### Logging
+- Detailed logging of all actions
+- Log levels (INFO, WARNING, ERROR)
+- Logs stored at `~/.config/weather-extension/weather-extension.log`
 
-#### Валідація:
-- Перевірка API ключа перед збереженням
-- Валідація введених даних
-- Відкат до попереднього ключа при помилці
+#### Validation
+- Verify API key before saving
+- Validate user input
+- Roll back to previous key on failure
 
-#### Безпека:
-- API ключ не відображається в конфігурації
-- Безпечне збереження налаштувань
-- Перевірка наявності ключа перед запитами
+#### Security
+- API key not displayed in configuration
+- Safe preferences storage
+- Check for key presence before requests
 
-## 🚀 Як використовувати
+## 🚀 How to use
 
-1. **Запустіть програму** (якщо ще не запущена)
-2. **Знайдіть іконку** в статус-барі (може показувати "API?")
-3. **Клікніть правою кнопкою** на іконку
-4. **Виберіть "⚙️ Налаштування"** → **"🔑 Налаштувати API ключ"**
-5. **Введіть API ключ** та протестуйте його
-6. **Натисніть "OK"** для збереження
-7. **Насолоджуйтесь** поточною погодою! 🌤️
+1. **Start the app** (if not already running)
+2. **Find the icon** in the status bar (may show "API?")
+3. **Right-click** the icon
+4. **Choose "⚙️ Settings"** → **"🔑 Configure API Key"**
+5. **Enter your API key** and test it
+6. **Click "OK"** to save
+7. **Enjoy** your current weather! 🌤️
 
-## 📝 Примітки
+## 📝 Notes
 
-- API ключ зберігається в `~/.config/weather-extension/config.json`
-- Програма автоматично перезапускається при зміні налаштувань
-- Всі дії логуються для діагностики
-- Програма працює в фоновому режимі і не закривається при закритті терміналу
+- The API key is stored in `~/.config/weather-extension/config.json`
+- The app auto-restarts when settings change
+- All actions are logged for diagnostics
+- The app runs in the background and does not close when the terminal closes

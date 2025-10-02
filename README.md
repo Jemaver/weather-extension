@@ -1,56 +1,56 @@
 # Weather Extension
 
-Показує поточну погоду в статус-барі Ubuntu з можливістю автозапуску.
+Displays current weather in the Ubuntu status bar with optional autostart.
 
-## Особливості
+## Features
 
-- 🌤️ Показує температуру та опис погоди в статус-барі
-- 🔄 Автоматичне оновлення кожні 5 хвилин
-- 🏙️ Можливість зміни міста через контекстне меню
-- 🔑 Налаштування API ключа через інтерфейс
-- 🌐 Багатомовна підтримка (English/Українська)
-- 🚀 Автозапуск при вході в систему
-- 📝 Логування роботи програми
-- ⚙️ Налаштування через конфігураційний файл
+- 🌤️ Shows temperature and weather description in the status bar
+- 🔄 Automatic updates every 5 minutes
+- 🏙️ Change city via context menu
+- 🔑 Configure API key via interface
+- 🌐 Multi-language support (English/Ukrainian)
+- 🚀 Autostart on login
+- 📝 Application logging
+- ⚙️ Configuration via config file
 
-## Встановлення
+## Installation
 
-### Швидке встановлення
+### Quick Install
 
 ```bash
-# Клонуйте репозиторій
+# Clone the repository
 git clone <repository-url>
 cd weather-extension
 
-# Запустіть скрипт встановлення
+# Run the install script
 chmod +x install.sh
 ./install.sh
 ```
 
-### Встановлення як systemd сервіс (рекомендовано)
+### Install as a systemd service (recommended)
 
 ```bash
-# Після базового встановлення
+# After basic installation
 chmod +x install-service.sh
 ./install-service.sh
 ```
 
-## Налаштування
+## Configuration
 
-### API ключ
-1. Отримайте API ключ на [OpenWeatherMap](https://openweathermap.org/api)
-2. Клікніть на іконку погоди в статус-барі
-3. Виберіть **⚙️ Settings** → **🔑 Configure API Key**
-4. Введіть API ключ та протестуйте його
+### API Key
+1. Get an API key from [OpenWeatherMap](https://openweathermap.org/api)
+2. Click the weather icon in the status bar
+3. Choose **⚙️ Settings** → **🔑 Configure API Key**
+4. Enter the API key and test it
 
-### Мова інтерфейсу
-1. Клікніть на іконку погоди в статус-барі
-2. Виберіть **⚙️ Settings** → **🌐 Language**
-3. Оберіть мову:
-   - **🇺🇸 English** - англійська мова
-   - **🇺🇦 Українська** - українська мова
+### Interface Language
+1. Click the weather icon in the status bar
+2. Choose **⚙️ Settings** → **🌐 Language**
+3. Select a language:
+   - **🇺🇸 English**
+   - **🇺🇦 Українська**
 
-### Конфігураційний файл
+### Configuration File
 ```json
 {
   "api_key": "YOUR_API_KEY_OPENWEATHERMAP",
@@ -61,94 +61,94 @@ chmod +x install-service.sh
 }
 ```
 
-## Варіанти запуску
+## Run Options
 
-### 1. Ручний запуск
+### 1. Manual run
 ```bash
 python3 ~/.local/bin/weather_app.py
 ```
 
-### 2. Автозапуск через desktop файл
-Програма автоматично запуститься при вході в систему.
+### 2. Autostart via desktop file
+The app will automatically start on login.
 
-### 3. Systemd сервіс (рекомендовано)
+### 3. systemd service (recommended)
 ```bash
-# Встановлення сервісу
+# Install the service
 ./install-service.sh
 
-# Керування сервісом
+# Manage the service
 systemctl --user status weather-extension.service
 systemctl --user restart weather-extension.service
 systemctl --user stop weather-extension.service
 ```
 
-## Керування сервісом
+## Service Management
 
 ```bash
-# Перевірити статус
+# Check status
 systemctl --user status weather-extension.service
 
-# Перезапустити
+# Restart
 systemctl --user restart weather-extension.service
 
-# Зупинити
+# Stop
 systemctl --user stop weather-extension.service
 
-# Переглянути логи
+# View logs
 journalctl --user -u weather-extension.service -f
 
-# Видалити сервіс
+# Remove service
 ./uninstall-service.sh
 ```
 
-## Логи
+## Logs
 
-Логи зберігаються в `~/.config/weather-extension/weather-extension.log`
+Logs are stored at `~/.config/weather-extension/weather-extension.log`
 
-## Видалення
+## Uninstallation
 
-### Видалення systemd сервісу
+### Remove systemd service
 ```bash
 ./uninstall-service.sh
 ```
 
-### Повне видалення
+### Full removal
 ```bash
-# Видаліть файли
+# Delete files
 rm -rf ~/.local/bin/weather_app.py
 rm -rf ~/.config/weather-extension/
 rm -rf ~/.config/autostart/weather-extension.desktop
 
-# Видаліть systemd сервіс (якщо встановлено)
+# Remove systemd service (if installed)
 ./uninstall-service.sh
 ```
 
-## Залежності
+## Dependencies
 
-- `python3-gi` - Python bindings для GTK
-- `python3-requests` - HTTP бібліотека
-- `gir1.2-appindicator3-0.1` - AppIndicator3 для статус-бару
-- `gir1.2-gtk-3.0` - GTK3 бібліотеки
+- `python3-gi` - Python bindings for GTK
+- `python3-requests` - HTTP library
+- `gir1.2-appindicator3-0.1` - AppIndicator3 for status bar
+- `gir1.2-gtk-3.0` - GTK3 libraries
 
-## Вимоги
+## Requirements
 
-- Ubuntu 18.04+ (або інші дистрибутиви з GNOME)
+- Ubuntu 18.04+ (or other GNOME-based distros)
 - Python 3.6+
-- Інтернет з'єднання для отримання даних про погоду
+- Internet connection for weather data
 
-## Усунення проблем
+## Troubleshooting
 
-### Програма не запускається
-1. Перевірте, чи встановлені всі залежності
-2. Перегляньте логи: `journalctl --user -u weather-extension.service`
-3. Перевірте конфігурацію в `~/.config/weather-extension/config.json`
+### App does not start
+1. Check that all dependencies are installed
+2. View logs: `journalctl --user -u weather-extension.service`
+3. Check configuration at `~/.config/weather-extension/config.json`
 
-### Не показується в статус-барі
-1. Перевірте, чи встановлений `gir1.2-appindicator3-0.1`
-2. Перезапустіть програму
-3. Перевірте логи на наявність помилок
+### Not showing in status bar
+1. Ensure `gir1.2-appindicator3-0.1` is installed
+2. Restart the app
+3. Check logs for errors
 
-### Помилки API
-1. Перевірте правильність API ключа
-2. Перевірте назву міста
-3. Переконайтеся, що є інтернет з'єднання
+### API errors
+1. Verify API key correctness
+2. Check the city name
+3. Ensure there is an internet connection
